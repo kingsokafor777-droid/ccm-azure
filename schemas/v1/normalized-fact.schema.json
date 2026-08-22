@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "AzureObservationSource": {
+      "enum": [
+        "resource_graph",
+        "storage_accounts",
+        "storage_encryption",
+        "virtual_networks",
+        "network_security_groups",
+        "public_ip_addresses",
+        "private_endpoints",
+        "activity_log",
+        "diagnostic_settings",
+        "key_vaults"
+      ],
+      "title": "AzureObservationSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One provenance-bound resource fact, never a control result or compliance conclusion.",
+  "properties": {
+    "attributes": {
+      "additionalProperties": true,
+      "title": "Attributes",
+      "type": "object"
+    },
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "fact_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Fact Id",
+      "type": "string"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location"
+    },
+    "resource_group": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resource Group"
+    },
+    "resource_id": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "resource_kind": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Resource Kind",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.azure/v1",
+      "default": "ccm.azure/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/AzureObservationSource"
+    },
+    "source_snapshot_hash": {
+      "title": "Source Snapshot Hash",
+      "type": "string"
+    },
+    "subscription_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subscription Id"
+    },
+    "tenant_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fact_id",
+    "resource_id",
+    "resource_kind",
+    "tenant_id",
+    "source",
+    "source_snapshot_hash",
+    "attributes"
+  ],
+  "title": "NormalizedFact",
+  "type": "object"
+}

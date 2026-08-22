@@ -1,0 +1,259 @@
+{
+  "$defs": {
+    "AzureObservationSource": {
+      "enum": [
+        "resource_graph",
+        "storage_accounts",
+        "storage_encryption",
+        "virtual_networks",
+        "network_security_groups",
+        "public_ip_addresses",
+        "private_endpoints",
+        "activity_log",
+        "diagnostic_settings",
+        "key_vaults"
+      ],
+      "title": "AzureObservationSource",
+      "type": "string"
+    },
+    "AzureScope": {
+      "enum": [
+        "tenant",
+        "management_group",
+        "subscription",
+        "resource_group",
+        "regional"
+      ],
+      "title": "AzureScope",
+      "type": "string"
+    },
+    "CollectionState": {
+      "enum": [
+        "complete",
+        "partial",
+        "unavailable",
+        "error"
+      ],
+      "title": "CollectionState",
+      "type": "string"
+    },
+    "SourceSnapshot": {
+      "additionalProperties": false,
+      "description": "One self-sealing caller-supplied Azure response with explicit collection boundaries.",
+      "properties": {
+        "api_version": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Api Version",
+          "type": "string"
+        },
+        "collection_state": {
+          "$ref": "#/$defs/CollectionState"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "management_group_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Management Group Id"
+        },
+        "next_page_present": {
+          "default": false,
+          "title": "Next Page Present",
+          "type": "boolean"
+        },
+        "observed_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "page_count": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Page Count",
+          "type": "integer"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "resource_group": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource Group"
+        },
+        "schema_version": {
+          "const": "ccm.azure/v1",
+          "default": "ccm.azure/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/AzureScope"
+        },
+        "source": {
+          "$ref": "#/$defs/AzureObservationSource"
+        },
+        "status_reason": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Reason"
+        },
+        "subscription_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Id"
+        },
+        "tenant_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "tenant_id",
+        "scope",
+        "observed_at",
+        "api_version",
+        "collection_state",
+        "page_count",
+        "payload"
+      ],
+      "title": "SourceSnapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A subscription-scoped collection unit with exact expected source coverage.",
+  "properties": {
+    "collected_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Collected At",
+      "type": "string"
+    },
+    "collection_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Collection Id",
+      "type": "string"
+    },
+    "collector_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$",
+      "title": "Collector Version",
+      "type": "string"
+    },
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "expected_sources": {
+      "items": {
+        "$ref": "#/$defs/AzureObservationSource"
+      },
+      "title": "Expected Sources",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "ccm.azure/v1",
+      "default": "ccm.azure/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshots": {
+      "items": {
+        "$ref": "#/$defs/SourceSnapshot"
+      },
+      "title": "Snapshots",
+      "type": "array"
+    },
+    "subscription_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Subscription Id",
+      "type": "string"
+    },
+    "tenant_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "collection_id",
+    "tenant_id",
+    "subscription_id",
+    "collector_version",
+    "collected_at",
+    "expected_sources",
+    "snapshots"
+  ],
+  "title": "CollectionBundle",
+  "type": "object"
+}

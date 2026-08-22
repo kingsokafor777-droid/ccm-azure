@@ -1,0 +1,313 @@
+{
+  "collected_at": "2026-08-21T17:42:00Z",
+  "collection_id": "azure_baseline",
+  "collector_version": "1.0.0",
+  "content_hash": "sha256:be64f63b6ec4708e7348836d00bc38b1f1227644fb0898f98bbcfd9b45f5285d",
+  "expected_sources": [
+    "resource_graph",
+    "storage_accounts",
+    "storage_encryption",
+    "virtual_networks",
+    "network_security_groups",
+    "public_ip_addresses",
+    "private_endpoints",
+    "activity_log",
+    "diagnostic_settings",
+    "key_vaults"
+  ],
+  "schema_version": "ccm.azure/v1",
+  "snapshots": [
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:025fa22edb489247243fb863aa4bda75ee5a0c76f30aeaa17c74bcd21cdc27c4",
+      "location": null,
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "data": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Storage/storageAccounts/evidenceacct",
+            "location": "eastus",
+            "name": "evidenceacct",
+            "resourceGroup": "rg-platform-prod",
+            "type": "microsoft.storage/storageaccounts"
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "subscription",
+      "source": "resource_graph",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:d318625406b55807b15d2d87c9de135361addf4952dc812bf16b2d66560dd7b2",
+      "location": null,
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Storage/storageAccounts/evidenceacct",
+            "kind": "StorageV2",
+            "name": "evidenceacct",
+            "properties": {
+              "allowBlobPublicAccess": false,
+              "minimumTlsVersion": "TLS1_2",
+              "publicNetworkAccess": "Disabled"
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "subscription",
+      "source": "storage_accounts",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:3adbb70c3e2a3775f7bcdec1c77080ebb39e684c01d2b72e29148d08a0886022",
+      "location": null,
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Storage/storageAccounts/evidenceacct",
+            "properties": {
+              "encryption": {
+                "keySource": "Microsoft.Storage",
+                "requireInfrastructureEncryption": true
+              }
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "subscription",
+      "source": "storage_encryption",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:e892f9ae4b79c9122a9aa2dbee69f5c0ae9a713456eb30a30cb71523c65b5095",
+      "location": "eastus",
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Network/virtualNetworks/platform-vnet",
+            "name": "platform-vnet",
+            "properties": {
+              "subnets": []
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "regional",
+      "source": "virtual_networks",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:0eace3fd5784b8d423d6f8a6b4a8e45f143010920d2095573e78334c69f42858",
+      "location": "eastus",
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Network/networkSecurityGroups/app-nsg",
+            "name": "app-nsg",
+            "properties": {
+              "securityRules": []
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "regional",
+      "source": "network_security_groups",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:63dcb81f080cdb30996fc1341ff73717e47172633960fc06821d4bbe58d955b7",
+      "location": "eastus",
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Network/publicIPAddresses/app-ip",
+            "name": "app-ip",
+            "properties": {
+              "publicIPAllocationMethod": "Static"
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "regional",
+      "source": "public_ip_addresses",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:98b0d5ae67df76f15566a73d23abfa47066bbdb6f19f17fb68145ac90fd69c4b",
+      "location": "eastus",
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Network/privateEndpoints/storage-pe",
+            "name": "storage-pe",
+            "properties": {
+              "privateLinkServiceConnections": []
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "regional",
+      "source": "private_endpoints",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:60ccfac307a9e51566e86200e5e2a048c94a3f752739f8cdee4140292e78ebe7",
+      "location": null,
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "category": {
+              "value": "Administrative"
+            },
+            "eventTimestamp": "2026-08-21T17:42:00Z",
+            "operationName": {
+              "value": "Microsoft.Storage/storageAccounts/write"
+            },
+            "resourceId": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Storage/storageAccounts/evidenceacct"
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "subscription",
+      "source": "activity_log",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:ba015e2b1c589023553560a02a0478270b9c42e1d1823d123a52684b631d2ccf",
+      "location": null,
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "name": "activity-log-export",
+            "properties": {
+              "workspaceId": "/subscriptions/example/workspaces/platform"
+            },
+            "resourceId": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.Storage/storageAccounts/evidenceacct"
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "subscription",
+      "source": "diagnostic_settings",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:9c57c5d426c3b7618b38620e76dc29673a948625e822a4d1b9f73101b6660790",
+      "location": "eastus",
+      "management_group_id": null,
+      "next_page_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "value": [
+          {
+            "id": "/subscriptions/22222222-2222-4222-8222-222222222222/resourceGroups/rg-platform-prod/providers/Microsoft.KeyVault/vaults/platform-vault",
+            "name": "platform-vault",
+            "properties": {
+              "enablePurgeProtection": true,
+              "enableRbacAuthorization": true,
+              "publicNetworkAccess": "Disabled"
+            }
+          }
+        ]
+      },
+      "resource_group": null,
+      "schema_version": "ccm.azure/v1",
+      "scope": "regional",
+      "source": "key_vaults",
+      "status_reason": null,
+      "subscription_id": "22222222-2222-4222-8222-222222222222",
+      "tenant_id": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "subscription_id": "22222222-2222-4222-8222-222222222222",
+  "tenant_id": "11111111-1111-4111-8111-111111111111"
+}
